@@ -4,6 +4,8 @@
 
 Miles by KC records business mileage and trips. This public installer is the Android test version of the app originally named Uber Miles. It requires Android 8.0 or newer and opens directly on your phone without a GitHub account.
 
+[Browse all Android versions, release notes and checksums](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases)
+
 ## What changed in 0.1.3
 
 An isolated GPS jump used to leave a warning even when a good reading followed immediately. The recorder now skips that spike and continues from the last trusted location. A sustained outage still appears under **Trips → View GPS gaps**. The new behavior applies to new drives.
@@ -36,6 +38,6 @@ Google Play distribution and signed iPhone installation are still being prepared
 
 ## Privacy and ownership
 
-The app stores its mileage records on the device. This public repository contains installers and release information. GitHub's automatically generated **Source code** archives contain this download repository's files, not the private application source.
+The app stores its mileage records on the device. This public page hosts versioned Android downloads. The application source and publishing tools are maintained in a private repository. To install the app, choose the `.apk` file under **Assets** for the version you want.
 
 Original application copyright © 2026 KC. Third-party components retain their own licenses, available in the app's Settings. Miles by KC is independent and is not affiliated with Uber or the IRS.
