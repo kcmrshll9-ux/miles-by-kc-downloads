@@ -1,0 +1,62 @@
+name: Mirror verified regular Android 0.1.6
+on:
+  push:
+    branches: [publish/regular-android-v0.1.6-mirror]
+    paths: ['.github/workflows/mirror-regular-android-016.yml']
+permissions:
+  contents: write
+concurrency: mirror-regular-android-016
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: kcmrshll9-ux/miles-by-kc-downloads
+      SOURCE_REPO: kcmrshll9-ux/Miles-by-KC
+      TAG: v0.1.6
+      APK: Miles-by-KC-0.1.6-Android.apk
+      CHECKSUM: Miles-by-KC-0.1.6-Android.sha256
+      APK_SHA: e8c03cc93e6d91003b1e711f04d83fe6a13957feb2604354ba46b637c02191e0
+      CHECKSUM_SHA: 779277fc92078c4ff0e1f4dcd32c8d63f67360e804d3a62634416aaef9270300
+      CERT_SHA: 9c13e6804ab617f617e1f21750e385bd85d9cf17a8a5c35c29da8e8c4d4dae3a
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify exact existing regular release and signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$SOURCE_REPO/releases/download/$TAG/$APK" -o "$APK"
+          curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$SOURCE_REPO/releases/download/$TAG/$CHECKSUM" -o "$CHECKSUM"
+          test "$(stat -c %s "$APK")" = 61733843
+          test "$(stat -c %s "$CHECKSUM")" = 96
+          printf '%s  %s\n' "$APK_SHA" "$APK" "$CHECKSUM_SHA" "$CHECKSUM" | sha256sum -c -
+          sha256sum -c "$CHECKSUM"
+          buildtools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$buildtools/apksigner" verify --print-certs "$APK" > signer.txt
+          grep -F "Signer #1 certificate SHA-256 digest: $CERT_SHA" signer.txt
+          "$buildtools/aapt" dump badging "$APK" > badging.txt
+          head -1 badging.txt | grep -F "name='com.kcmrshll9.milesbykc' versionCode='7' versionName='0.1.6'"
+      - name: Mirror unchanged bytes on storefront-only tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release create "$TAG" "$APK" "$CHECKSUM" --repo "$REPO" --target af8e4945c8d7a962326eac5a316a2f6bc4ed3107 --latest --title "Miles by KC 0.1.6 · Regular Android" --notes-file "$GITHUB_WORKSPACE/regular-android-016-notes.md"
+      - name: Verify signed-out regular and preview APK downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$REPO/releases/download/$TAG/$APK" -o regular-public.apk
+          curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$REPO/releases/download/$TAG/$CHECKSUM" -o regular-public.sha256
+          cmp "$APK" regular-public.apk
+          cmp "$CHECKSUM" regular-public.sha256
+          sha256sum regular-public.apk
+          buildtools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$buildtools/apksigner" verify --print-certs regular-public.apk | grep -F "Signer #1 certificate SHA-256 digest: $CERT_SHA"
+          curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$REPO/releases/download/v0.1.6-auto-shift-test.2/Miles-by-KC-0.1.6-Auto-Shift-Test-2.apk" -o preview-public.apk
+          printf '%s  %s\n' 8dc28734861f97ee1e4fcabba384334c1eec26619a2d192e8dab3e864703f22b preview-public.apk | sha256sum -c -
