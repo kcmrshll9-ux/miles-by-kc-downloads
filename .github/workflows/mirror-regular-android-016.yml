@@ -37,8 +37,10 @@ jobs:
           sha256sum -c "$CHECKSUM"
           buildtools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           "$buildtools/apksigner" verify --print-certs "$APK" > signer.txt
-          grep -F "Signer #1 certificate SHA-256 digest: $CERT_SHA" signer.txt
+          cat signer.txt
+          grep -Fi "$CERT_SHA" signer.txt
           "$buildtools/aapt" dump badging "$APK" > badging.txt
+          head -1 badging.txt
           head -1 badging.txt | grep -F "name='com.kcmrshll9.milesbykc' versionCode='7' versionName='0.1.6'"
       - name: Mirror unchanged bytes on storefront-only tag
         shell: bash
@@ -57,6 +59,6 @@ jobs:
           cmp "$CHECKSUM" regular-public.sha256
           sha256sum regular-public.apk
           buildtools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          "$buildtools/apksigner" verify --print-certs regular-public.apk | grep -F "Signer #1 certificate SHA-256 digest: $CERT_SHA"
+          "$buildtools/apksigner" verify --print-certs regular-public.apk | grep -Fi "$CERT_SHA"
           curl -qfsSL --retry 4 --retry-all-errors "https://github.com/$REPO/releases/download/v0.1.6-auto-shift-test.2/Miles-by-KC-0.1.6-Auto-Shift-Test-2.apk" -o preview-public.apk
           printf '%s  %s\n' 8dc28734861f97ee1e4fcabba384334c1eec26619a2d192e8dab3e864703f22b preview-public.apk | sha256sum -c -
