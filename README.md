@@ -1,43 +1,31 @@
 # Miles by KC
 
-**[Download Miles by KC Test 0.1.3 for Android](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/download/v0.1.3-test.4/Miles-by-KC-0.1.3-Android-test.apk)**
+Record business mileage and trips on Android 8.0 or newer. Download the installers directly below; no GitHub account is needed.
 
-Miles by KC records business mileage and trips. This public installer is the Android test version of the app originally named Uber Miles. It requires Android 8.0 or newer and opens directly on your phone without a GitHub account.
+## Download for Android
 
-[Browse all Android versions, release notes and checksums](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases)
+| Version | Download | Details |
+| --- | --- | --- |
+| **Regular Android 0.1.6 — daily mileage** | **[Download regular APK](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/download/v0.1.6/Miles-by-KC-0.1.6-Android.apk)** | [Release notes and checksum](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/tag/v0.1.6) |
+| **Experimental Uber Auto Shift — Test 2** | **[Download Test 2 APK](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/download/v0.1.6-auto-shift-test.2/Miles-by-KC-0.1.6-Auto-Shift-Test-2.apk)** | [Release notes and checksum](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/tag/v0.1.6-auto-shift-test.2) |
 
-## What changed in 0.1.3
+Use the regular app for daily mileage. Test 2 is a debug-signed preview for parked testing; automatic start/stop with the real Uber Driver notification still needs physical-device verification. The regular 0.1.6 installer is mirrored unchanged from the original signed release.
 
-An isolated GPS jump used to leave a warning even when a good reading followed immediately. The recorder now skips that spike and continues from the last trusted location. A sustained outage still appears under **Trips → View GPS gaps**. The new behavior applies to new drives.
+[Browse all Android versions, including older GPS test builds](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases).
 
-The Android tests replayed a route with 117 isolated spikes. It finished with zero gap alerts and the expected distance. A separate test with sustained conflicting positions produced one review interval.
+## Installing and preserving trips
 
-## Install the test build
+1. Open the desired download link on your Android phone and install the APK.
+2. The regular and Test apps have different app identities and separate local trip databases. Test 2 can replace an older Test build only if Android accepts its signature.
+3. If Android reports a signing conflict, **do not uninstall any app before saving its records**. End any active shift and use **Reports → Export full backup** to save the JSON outside the app. If replacement is needed, remove only the older Test app, install the new Test APK, then use **Reports → Import a backup** and verify trips.
+4. Test Uber Auto Shift while parked: in the Test app, go to **Track → Uber Auto Shift**, allow notification access, arm it, and try going online and offline. Confirm one saved trip before relying on automatic recording. Manual start and stop remain available.
 
-1. Open the download link above on your Android phone.
-2. Open `Miles-by-KC-0.1.3-Android-test.apk` and tap **Install**.
-3. If Android reports a signing conflict, remove the older **Miles by KC Test** build and install again. Removing the app erases its local records. To keep trips, end the active shift and save a full JSON backup from **Reports → Export full backup** before removing it.
-4. Open **Miles by KC Test**. To restore saved trips, use **Reports → Import a backup → Choose backup**.
-
-[Release notes and SHA-256 checksum](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/releases/tag/v0.1.3-test.4) · [Verified public download](https://github.com/kcmrshll9-ux/miles-by-kc-downloads/actions/runs/44605033854)
+These are Android APKs, not iPhone installers. Google Play and signed iPhone distribution are separate work.
 
 ## Buy Me a Coffee
 
-Open **Settings** and tap the gold **Buy Me a Coffee** button just below the heading. It opens [KC's support page](https://buymeacoffee.com/run4ourfun) in the phone's browser. Contributions are optional; every mileage feature remains available without payment.
-
-## What to test on your phone
-
-- Open Trips with your restored history; confirm the GPS summary keeps actual trips easy to reach.
-- Open **View GPS gaps** and check individual times/reasons against your records.
-- Start and end a shift while parked, review the completed trip and compare its total with independent vehicle records.
-- Check PDF/CSV reports and a full JSON backup.
-
-This is a debug-signed prerelease for hands-on testing. Its exact source revision and automated results are recorded in the release notes. Physical-phone road accuracy, locked-screen recording and battery behavior still need acceptance. Current full JSON archives are limited to 100 MiB / 500,000 captured records.
-
-Google Play distribution and signed iPhone installation are still being prepared. This Android APK cannot be installed on an iPhone.
+Open **Settings** and tap the gold **Buy Me a Coffee** button, or visit [KC's support page](https://buymeacoffee.com/run4ourfun). Contributions are optional; mileage features remain available without payment.
 
 ## Privacy and ownership
 
-The app stores its mileage records on the device. This public page hosts versioned Android downloads. The application source and publishing tools are maintained in a private repository. To install the app, choose the `.apk` file under **Assets** for the version you want.
-
-Original application copyright © 2026 KC. Third-party components retain their own licenses, available in the app's Settings. Miles by KC is independent and is not affiliated with Uber or the IRS.
+The app stores mileage records on the device. This public page hosts versioned Android downloads; the application source is maintained separately. Original application copyright © 2026 KC. Third-party components retain their own licenses, available in the app's Settings. Miles by KC is independent and not affiliated with Uber or the IRS.
